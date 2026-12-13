@@ -1,5 +1,5 @@
--- COVAB HUB | PREMIUM UI | REAL Auto Farm
-print("Covab Hub Premium Loaded!")
+-- COVAB HUB | Minimize + X Settings | FIXED
+print("Covab Hub Minimize + Settings Loaded!")
 
 getgenv().Covab = getgenv().Covab or {}
 local Covab = getgenv().Covab
@@ -13,7 +13,6 @@ Covab.AutoSkill = false
 Covab.BringMob = true
 
 local Players = game:GetService("Players")
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 local VirtualUser = game:GetService("VirtualUser")
 local TweenService = game:GetService("TweenService")
@@ -63,7 +62,7 @@ end
 local function GetBoss()
     local hrp = GetHRP() if not hrp then return nil end
     local best, bestDist = nil, 999999
-    local bossNames = {"Boss","King","Sea King","Kraken","Hydra","Dragon","Kaido","Shanks","Mihawk","Blackbeard"}
+    local bossNames = {"Boss","King","Sea King","Kraken","Hydra","Dragon","Kaido","Shanks","Mihawk","Blackbeast"}
     for _,e in pairs(GetEnemies()) do
         for _,bn in pairs(bossNames) do
             if string.find(e.Name, bn) then
@@ -110,12 +109,23 @@ local function FarmLoop(mode)
     end
 end
 
--- PREMIUM UI
 local Gui = Instance.new("ScreenGui")
 Gui.Name = "CovabHubPremium"
 Gui.ResetOnSpawn = false
 Gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 Gui.Parent = LocalPlayer:WaitForChild("PlayerGui")
+
+local OpenBtn = Instance.new("TextButton")
+OpenBtn.Size = UDim2.new(0, 140, 0, 36)
+OpenBtn.Position = UDim2.new(0, 20, 0, 20)
+OpenBtn.Text = "OPEN COVAB"
+OpenBtn.BackgroundColor3 = Color3.fromRGB(124, 58, 237)
+OpenBtn.TextColor3 = Color3.fromRGB(255,255,255)
+OpenBtn.Font = Enum.Font.GothamBold
+OpenBtn.TextSize = 13
+OpenBtn.Visible = false
+OpenBtn.Parent = Gui
+local OpenC = Instance.new("UICorner") OpenC.CornerRadius = UDim.new(0,10) OpenC.Parent = OpenBtn
 
 local Main = Instance.new("Frame")
 Main.Size = UDim2.new(0, 580, 0, 420)
@@ -126,100 +136,153 @@ Main.Active = true
 Main.Draggable = true
 Main.Parent = Gui
 local MC = Instance.new("UICorner") MC.CornerRadius = UDim.new(0,16) MC.Parent = Main
-local Stroke = Instance.new("UIStroke") Stroke.Color = Color3.fromRGB(120, 80, 255) Stroke.Thickness = 1.5 Stroke.Transparency = 0.3 Stroke.Parent = Main
 
--- Top Bar
 local Top = Instance.new("Frame")
-Top.Size = UDim2.new(1,0,0,56) Top.BackgroundColor3 = Color3.fromRGB(18, 19, 30) Top.BorderSizePixel = 0 Top.Parent = Main
+Top.Size = UDim2.new(1,0,0,56) Top.BackgroundColor3 = Color3.fromRGB(28, 29, 45) Top.BorderSizePixel = 0 Top.Parent = Main
 local TC = Instance.new("UICorner") TC.CornerRadius = UDim.new(0,16) TC.Parent = Top
 
 local LogoIcon = Instance.new("TextLabel")
 LogoIcon.Size = UDim2.new(0,38,0,38) LogoIcon.Position = UDim2.new(0,14,0,9)
-LogoIcon.Text = "C" Logo.TextColor3 = Color3.fromRGB(255,255,255) LogoIcon.BackgroundColor3 = Color3.fromRGB(124, 58, 237)
+LogoIcon.Text = "C" LogoIcon.TextColor3 = Color3.fromRGB(255,255,255) LogoIcon.BackgroundColor3 = Color3.fromRGB(124, 58, 237)
 LogoIcon.Font = Enum.Font.GothamBlack LogoIcon.TextScaled = true LogoIcon.Parent = Top
 local LIC = Instance.new("UICorner") LIC.CornerRadius = UDim.new(0,10) LIC.Parent = LogoIcon
-local Grad = Instance.new("UIGradient") Grad.Color = ColorSequence.new{ColorSequenceKeypoint.new(0, Color3.fromRGB(124,58,237)), ColorSequenceKeypoint.new(1, Color3.fromRGB(59,130,246))} Grad.Rotation = 45 Grad.Parent = LogoIcon
 
 local Title = Instance.new("TextLabel")
-Title.Size = UDim2.new(0,200,0,22) Title.Position = UDim2.new(0,60,0,8)
+Title.Size = UDim2.new(0,220,0,22) Title.Position = UDim2.new(0,60,0,8)
 Title.Text = "COVAB HUB" Title.TextColor3 = Color3.fromRGB(255,255,255) Title.BackgroundTransparency = 1 Title.Font = Enum.Font.GothamBlack Title.TextSize = 20 Title.TextXAlignment = Enum.TextXAlignment.Left Title.Parent = Top
 
 local Sub = Instance.new("TextLabel")
-Sub.Size = UDim2.new(0,200,0,16) Sub.Position = UDim2.new(0,60,0,30)
-Sub.Text = "KING LEGACY  •  PREMIUM" Sub.TextColor3 = Color3.fromRGB(168, 162, 220) Sub.BackgroundTransparency = 1 Sub.Font = Enum.Font.GothamMedium Sub.TextSize = 11 Sub.TextXAlignment = Enum.TextXAlignment.Left Sub.Parent = Top
+Sub.Size = UDim2.new(0,220,0,16) Sub.Position = UDim2.new(0,60,0,30)
+Sub.Text = "KING LEGACY  •  PREMIUM" Sub.TextColor3 = Color3.fromRGB(180, 175, 230) Sub.BackgroundTransparency = 1 Sub.Font = Enum.Font.GothamMedium Sub.TextSize = 11 Sub.TextXAlignment = Enum.TextXAlignment.Left Sub.Parent = Top
 
-local Status = Instance.new("TextLabel")
-Status.Size = UDim2.new(0,90,0,26) Status.Position = UDim2.new(1,-150,0,15)
-Status.Text = "● ONLINE" Status.TextColor3 = Color3.fromRGB(74, 222, 128) Status.BackgroundColor3 = Color3.fromRGB(20, 40, 25) Status.Font = Enum.Font.GothamBold Status.TextSize = 11 Status.Parent = Top
-local SC1 = Instance.new("UICorner") SC1.CornerRadius = UDim.new(0,20) SC1.Parent = Status
+-- MINIMIZE BUTTON
+local MinBtn = Instance.new("TextButton")
+MinBtn.Size = UDim2.new(0,32,0,32) MinBtn.Position = UDim2.new(1,-84,0,12)
+MinBtn.Text = "-" MinBtn.TextColor3 = Color3.fromRGB(255,255,255) MinBtn.BackgroundColor3 = Color3.fromRGB(60, 61, 85) MinBtn.Font = Enum.Font.GothamBold MinBtn.TextSize = 18 MinBtn.Parent = Top
+local MinC = Instance.new("UICorner") MinC.CornerRadius = UDim.new(0,8) MinC.Parent = MinBtn
 
+-- X BUTTON - Buka Settings, bukan hapus langsung
 local Close = Instance.new("TextButton")
-Close.Size = UDim2.new(0,28,0,28) Close.Position = UDim2.new(1,-40,0,14)
-Close.Text = "✕" Close.TextColor3 = Color3.fromRGB(255,255,255) Close.BackgroundColor3 = Color3.fromRGB(40, 20, 30) Close.Font = Enum.Font.GothamBold Close.TextSize = 14 Close.Parent = Top
+Close.Size = UDim2.new(0,32,0,32) Close.Position = UDim2.new(1,-44,0,12)
+Close.Text = "X" Close.TextColor3 = Color3.fromRGB(255,255,255) Close.BackgroundColor3 = Color3.fromRGB(220, 50, 70) Close.Font = Enum.Font.GothamBold Close.TextSize = 14 Close.Parent = Top
 local CC = Instance.new("UICorner") CC.CornerRadius = UDim.new(0,8) CC.Parent = Close
-Close.MouseButton1Click:Connect(function() Main.Visible = false end)
 
--- Sidebar
+-- SETTINGS POPUP
+local Settings = Instance.new("Frame")
+Settings.Size = UDim2.new(0, 280, 0, 210)
+Settings.Position = UDim2.new(0.5, -140, 0.5, -105)
+Settings.BackgroundColor3 = Color3.fromRGB(22, 23, 38)
+Settings.BorderSizePixel = 0
+Settings.Visible = false
+Settings.Parent = Gui
+local SetC = Instance.new("UICorner") SetC.CornerRadius = UDim.new(0,14) SetC.Parent = Settings
+local SetStroke = Instance.new("UIStroke") SetStroke.Color = Color3.fromRGB(124,58,237) SetStroke.Thickness = 1.5 SetStroke.Parent = Settings
+
+local SetTitle = Instance.new("TextLabel")
+SetTitle.Size = UDim2.new(1,0,0,36) SetTitle.Position = UDim2.new(0,0,0,8)
+SetTitle.Text = "SETTINGS" SetTitle.TextColor3 = Color3.fromRGB(255,255,255) SetTitle.BackgroundTransparency = 1 SetTitle.Font = Enum.Font.GothamBlack SetTitle.TextSize = 16 SetTitle.Parent = Settings
+
+local SetDesc = Instance.new("TextLabel")
+SetDesc.Size = UDim2.new(1,-20,0,28) SetDesc.Position = UDim2.new(0,10,0,42)
+SetDesc.Text = "Choose what you want to do:" SetDesc.TextColor3 = Color3.fromRGB(170,170,190) SetDesc.BackgroundTransparency = 1 SetDesc.Font = Enum.Font.GothamMedium SetDesc.TextSize = 12 SetDesc.Parent = Settings
+
+local function SetBtn(txt, y, color)
+    local b = Instance.new("TextButton")
+    b.Size = UDim2.new(1,-20,0,36) b.Position = UDim2.new(0,10,0,y) b.Text = txt
+    b.BackgroundColor3 = color b.TextColor3 = Color3.fromRGB(255,255,255) b.Font = Enum.Font.GothamBold b.TextSize = 13 b.Parent = Settings
+    local c = Instance.new("UICorner") c.CornerRadius = UDim.new(0,10) c.Parent = b
+    return b
+end
+local HideBtn = SetBtn("Hide UI (Minimize)", 78, Color3.fromRGB(124,58,237))
+local BackBtn = SetBtn("Back to Hub", 120, Color3.fromRGB(40,41,65))
+local DestroyBtn = SetBtn("Destroy Hub", 162, Color3.fromRGB(220,50,70))
+
+MinBtn.MouseButton1Click:Connect(function()
+    Main.Visible = false
+    OpenBtn.Visible = true
+end)
+OpenBtn.MouseButton1Click:Connect(function()
+    Main.Visible = true
+    OpenBtn.Visible = false
+end)
+Close.MouseButton1Click:Connect(function()
+    Settings.Visible = true
+end)
+HideBtn.MouseButton1Click:Connect(function()
+    Settings.Visible = false
+    Main.Visible = false
+    OpenBtn.Visible = true
+end)
+BackBtn.MouseButton1Click:Connect(function()
+    Settings.Visible = false
+end)
+DestroyBtn.MouseButton1Click:Connect(function()
+    Gui:Destroy()
+end)
+
 local Side = Instance.new("Frame")
 Side.Size = UDim2.new(0,150,1,-70) Side.Position = UDim2.new(0,12,0,64)
-Side.BackgroundColor3 = Color3.fromRGB(18, 19, 30) Side.BorderSizePixel = 0 Side.Parent = Main
+Side.BackgroundColor3 = Color3.fromRGB(22, 23, 38) Side.BorderSizePixel = 0 Side.Parent = Main
 local SC2 = Instance.new("UICorner") SC2.CornerRadius = UDim.new(0,12) SC2.Parent = Side
 
 local function SideBtn(txt, y, active)
     local b = Instance.new("TextButton")
     b.Size = UDim2.new(0.88,0,0,36) b.Position = UDim2.new(0.06,0,0,y) b.Text = txt
     b.Font = Enum.Font.GothamBold b.TextSize = 13
-    if active then b.BackgroundColor3 = Color3.fromRGB(124,58,237) b.TextColor3 = Color3.fromRGB(255,255,255) else b.BackgroundColor3 = Color3.fromRGB(25,26,40) b.TextColor3 = Color3.fromRGB(180,180,200) end
+    if active then b.BackgroundColor3 = Color3.fromRGB(124,58,237) b.TextColor3 = Color3.fromRGB(255,255,255) else b.BackgroundColor3 = Color3.fromRGB(32,33,50) b.TextColor3 = Color3.fromRGB(190,190,210) end
     b.Parent = Side
     local c = Instance.new("UICorner") c.CornerRadius = UDim.new(0,10) c.Parent = b
     return b
 end
-SideBtn("⚔️  Farm", 14, true)
-SideBtn("🌊  Sea", 56, false)
-SideBtn("🍎  Fruit", 98, false)
-SideBtn("⚡  Combat", 140, false)
-SideBtn("⚙️  Misc", 182, false)
-SideBtn("📍  Teleport", 224, false)
+SideBtn("Farm", 14, true)
+SideBtn("Sea", 56, false)
+SideBtn("Fruit", 98, false)
+SideBtn("Combat", 140, false)
+SideBtn("Misc", 182, false)
+SideBtn("Settings", 224, false)
 
 local UserLbl = Instance.new("TextLabel")
 UserLbl.Size = UDim2.new(0.88,0,0,30) UserLbl.Position = UDim2.new(0.06,0,1,-38)
-UserLbl.Text = "👤 " .. LocalPlayer.Name UserLbl.TextColor3 = Color3.fromRGB(140,140,170) UserLbl.BackgroundTransparency = 1 UserLbl.Font = Enum.Font.GothamMedium UserLbl.TextSize = 11 UserLbl.TextXAlignment = Enum.TextXAlignment.Left UserLbl.Parent = Side
+UserLbl.Text = "User: " .. LocalPlayer.Name UserLbl.TextColor3 = Color3.fromRGB(150,150,180) UserLbl.BackgroundTransparency = 1 UserLbl.Font = Enum.Font.GothamMedium UserLbl.TextSize = 11 UserLbl.TextXAlignment = Enum.TextXAlignment.Left UserLbl.Parent = Side
 
--- Content
+local ContentBg = Instance.new("Frame")
+ContentBg.Size = UDim2.new(1,-182,1,-86) ContentBg.Position = UDim2.new(0,172,0,74)
+ContentBg.BackgroundColor3 = Color3.fromRGB(18, 19, 32) ContentBg.BorderSizePixel = 0 ContentBg.Parent = Main
+local CBGC = Instance.new("UICorner") CBGC.CornerRadius = UDim.new(0,12) CBGC.Parent = ContentBg
+
 local Scroll = Instance.new("ScrollingFrame")
-Scroll.Size = UDim2.new(1,-182,1,-86) Scroll.Position = UDim2.new(0,172,0,74)
-Scroll.BackgroundTransparency = 1 Scroll.ScrollBarThickness = 3 Scroll.CanvasSize = UDim2.new(0,0,0,650) Scroll.Parent = Main
+Scroll.Size = UDim2.new(1,-16,1,-16) Scroll.Position = UDim2.new(0,8,0,8)
+Scroll.BackgroundTransparency = 1 Scroll.ScrollBarThickness = 4 Scroll.CanvasSize = UDim2.new(0,0,0,600) Scroll.Parent = ContentBg
 
 local Y = 0
 local function MakeToggle(name, key, callback)
     local Card = Instance.new("Frame")
-    Card.Size = UDim2.new(1,0,0,48) Card.Position = UDim2.new(0,0,0,Y)
-    Card.BackgroundColor3 = Color3.fromRGB(22, 23, 36) Card.BorderSizePixel = 0 Card.Parent = Scroll
-    local CardC = Instance.new("UICorner") CardC.CornerRadius = UDim.new(0,12) CardC.Parent = Card
+    Card.Size = UDim2.new(1,0,0,52) Card.Position = UDim2.new(0,0,0,Y)
+    Card.BackgroundColor3 = Color3.fromRGB(30, 31, 48) Card.BorderSizePixel = 0 Card.Parent = Scroll
+    local CardC = Instance.new("UICorner") CardC.CornerRadius = UDim.new(0,10) CardC.Parent = Card
     local Lbl = Instance.new("TextLabel")
-    Lbl.Size = UDim2.new(0.7,0,1,0) Lbl.Position = UDim2.new(0,14,0,0)
-    Lbl.Text = name Lbl.TextColor3 = Color3.fromRGB(255,255,255) Lbl.BackgroundTransparency = 1 Lbl.Font = Enum.Font.GothamBold Lbl.TextSize = 13 Lbl.TextXAlignment = Enum.TextXAlignment.Left Lbl.Parent = Card
+    Lbl.Size = UDim2.new(0.68,0,1,0) Lbl.Position = UDim2.new(0,14,0,0)
+    Lbl.Text = name Lbl.TextColor3 = Color3.fromRGB(255,255,255) Lbl.BackgroundTransparency = 1 Lbl.Font = Enum.Font.GothamBold Lbl.TextSize = 14 Lbl.TextXAlignment = Enum.TextXAlignment.Left Lbl.Parent = Card
     local ToggleBg = Instance.new("TextButton")
-    ToggleBg.Size = UDim2.new(0,52,0,26) ToggleBg.Position = UDim2.new(1,-64,0.5,-13)
-    ToggleBg.Text = "" ToggleBg.BackgroundColor3 = Color3.fromRGB(45,46,65) ToggleBg.AutoButtonColor = false ToggleBg.Parent = Card
+    ToggleBg.Size = UDim2.new(0,56,0,28) ToggleBg.Position = UDim2.new(1,-68,0.5,-14)
+    ToggleBg.Text = "" ToggleBg.BackgroundColor3 = Color3.fromRGB(60,61,85) ToggleBg.AutoButtonColor = false ToggleBg.Parent = Card
     local TBC = Instance.new("UICorner") TBC.CornerRadius = UDim.new(1,0) TBC.Parent = ToggleBg
     local Dot = Instance.new("Frame")
-    Dot.Size = UDim2.new(0,20,0,20) Dot.Position = UDim2.new(0,3,0.5,-10)
+    Dot.Size = UDim2.new(0,22,0,22) Dot.Position = UDim2.new(0,3,0.5,-11)
     Dot.BackgroundColor3 = Color3.fromRGB(255,255,255) Dot.BorderSizePixel = 0 Dot.Parent = ToggleBg
     local DC = Instance.new("UICorner") DC.CornerRadius = UDim.new(1,0) DC.Parent = Dot
-
     ToggleBg.MouseButton1Click:Connect(function()
         Covab[key] = not Covab[key]
         if Covab[key] then
             TweenService:Create(ToggleBg, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(124,58,237)}):Play()
-            TweenService:Create(Dot, TweenInfo.new(0.2), {Position = UDim2.new(1,-23,0.5,-10)}):Play()
+            TweenService:Create(Dot, TweenInfo.new(0.2), {Position = UDim2.new(1,-25,0.5,-11)}):Play()
             if callback then task.spawn(callback) end
         else
-            TweenService:Create(ToggleBg, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(45,46,65)}):Play()
-            TweenService:Create(Dot, TweenInfo.new(0.2), {Position = UDim2.new(0,3,0.5,-10)}):Play()
+            TweenService:Create(ToggleBg, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(60,61,85)}):Play()
+            TweenService:Create(Dot, TweenInfo.new(0.2), {Position = UDim2.new(0,3,0.5,-11)}):Play()
         end
     end)
-    Y = Y + 56
+    Y = Y + 60
     return Card
 end
 
@@ -232,4 +295,4 @@ MakeToggle("Auto Chest", "AutoChest", function() while Covab.AutoChest do task.w
 MakeToggle("Auto Skill", "AutoSkill", function() while Covab.AutoSkill do Attack() task.wait(0.5) end end)
 MakeToggle("Bring Mob", "BringMob", function() end)
 
-print("Covab Premium UI Muncul!")
+print("Covab Minimize + Settings Loaded!")
