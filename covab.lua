@@ -1,94 +1,171 @@
--- COVAB HUB | FULL FITUR - HP & PC
-local CorrectKey = "COVAB-TEST-123"
-local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+-- COVAB HUB | King Legacy | FINAL ENGLISH
+-- Key: Covab-Agrex
+local CORRECT_KEY = "Covab-Agrex"
 local Players = game:GetService("Players")
 local LocalPlayer = Players.LocalPlayer
 local TweenService = game:GetService("TweenService")
 local UIS = game:GetService("UserInputService")
 
-local Window = Rayfield:CreateWindow({
-   Name = "COVAB HUB | King Legacy",
-   Icon = 0,
-   LoadingTitle = "COVAB HUB Loading...",
-   LoadingSubtitle = "by Covab",
-   Theme = "Default",
-   DisableRayfieldPrompts = false,
-   DisableBuildWarnings = false,
-   ConfigurationSaving = {Enabled = true, FolderName = "COVABHUB", FileName = "CovabHubConfig"},
-   KeySystem = true,
-   KeySettings = {
-      Title = "COVAB HUB | Key System",
-      Subtitle = "Masukkan Key Covab Hub",
-      Note = "Key Test: COVAB-TEST-123 | HP & PC Support",
-      FileName = "CovabHubKey",
-      SaveKey = true,
-      GrabKeyFromSite = false,
-      Key = {CorrectKey}
-   }
-})
+-- ===== KEY SYSTEM =====
+local keyGui = Instance.new("ScreenGui")
+keyGui.Name = "CovabKey"
+keyGui.ResetOnSpawn = false
+keyGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0, 380, 0, 260)
+mainFrame.Position = UDim2.new(0.5, -190, 0.5, -130)
+mainFrame.BackgroundColor3 = Color3.fromRGB(18, 18, 22)
+mainFrame.BorderSizePixel = 0
+mainFrame.Parent = keyGui
+Instance.new("UICorner", mainFrame).CornerRadius = UDim.new(0, 16)
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 50)
+title.BackgroundTransparency = 1
+title.Text = "COVAB HUB"
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.TextSize = 26
+title.Font = Enum.Font.GothamBold
+title.Parent = mainFrame
+local sub = Instance.new("TextLabel")
+sub.Size = UDim2.new(1, 0, 0, 20)
+sub.Position = UDim2.new(0, 0, 0, 48)
+sub.BackgroundTransparency = 1
+sub.Text = "King Legacy | Enter Key"
+sub.TextColor3 = Color3.fromRGB(150, 150, 150)
+sub.TextSize = 13
+sub.Font = Enum.Font.Gotham
+sub.Parent = mainFrame
+local keyBox = Instance.new("TextBox")
+keyBox.Size = UDim2.new(0, 320, 0, 45)
+keyBox.Position = UDim2.new(0.5, -160, 0, 90)
+keyBox.BackgroundColor3 = Color3.fromRGB(30, 30, 36)
+keyBox.TextColor3 = Color3.fromRGB(255,255,255)
+keyBox.PlaceholderText = "Enter Your Key..."
+keyBox.Text = ""
+keyBox.TextSize = 15
+keyBox.Font = Enum.Font.Gotham
+keyBox.Parent = mainFrame
+Instance.new("UICorner", keyBox).CornerRadius = UDim.new(0, 10)
+local checkBtn = Instance.new("TextButton")
+checkBtn.Size = UDim2.new(0, 320, 0, 45)
+checkBtn.Position = UDim2.new(0.5, -160, 0, 150)
+checkBtn.BackgroundColor3 = Color3.fromRGB(90, 60, 255)
+checkBtn.Text = "CHECK KEY"
+checkBtn.TextColor3 = Color3.fromRGB(255,255,255)
+checkBtn.TextSize = 16
+checkBtn.Font = Enum.Font.GothamBold
+checkBtn.Parent = mainFrame
+Instance.new("UICorner", checkBtn).CornerRadius = UDim.new(0, 10)
+local status = Instance.new("TextLabel")
+status.Size = UDim2.new(1, 0, 0, 20)
+status.Position = UDim2.new(0, 0, 0, 205)
+status.BackgroundTransparency = 1
+status.Text = "Key: Covab-Agrex"
+status.TextColor3 = Color3.fromRGB(120, 120, 120)
+status.TextSize = 12
+status.Font = Enum.Font.Gotham
+status.Parent = mainFrame
+checkBtn.MouseButton1Click:Connect(function()
+    if keyBox.Text == CORRECT_KEY then
+        status.Text = "Correct Key - Loading..."
+        status.TextColor3 = Color3.fromRGB(0, 255, 120)
+        task.wait(0.5)
+        keyGui:Destroy()
+        LoadHub()
+    else
+        status.Text = "Wrong Key! Try Again"
+        status.TextColor3 = Color3.fromRGB(255, 80, 80)
+        keyBox.Text = ""
+    end
+end)
 
--- ============ FARMING ============
-local FarmTab = Window:CreateTab("Farming", 4483362458)
-FarmTab:CreateParagraph({Title = "COVAB FARMING", Content = "Mode Semi-Auto - Aman untuk HP & PC. Karakter jalan ke musuh, kamu gebuk manual."})
-local AutoFarm = false
-local function GetNearestMob()
-    local char = LocalPlayer.Character
-    if not char or not char:FindFirstChild("HumanoidRootPart") then return nil end
-    local myPos = char.HumanoidRootPart.Position
-    local nearest, shortest = nil, math.huge
-    for _, folder in pairs({workspace:FindFirstChild("Enemies"), workspace:FindFirstChild("Mobs"), workspace:FindFirstChild("NPCs")}) do
+function LoadHub()
+local Fluent = loadstring(game:HttpGet("https://github.com/dawid-scripts/Fluent/releases/latest/download/main.lua"))()
+local Window = Fluent:CreateWindow({
+    Title = "COVAB HUB",
+    SubTitle = "King Legacy",
+    TabWidth = 160,
+    Size = UDim2.fromOffset(580, 460),
+    Acrylic = true,
+    Theme = "Dark",
+    MinimizeKey = Enum.KeyCode.K
+})
+local Tabs = {
+    Farm = Window:AddTab({ Title = "Farming", Icon = "swords" }),
+    Event = Window:AddTab({ Title = "Halloween", Icon = "candy" }),
+    Sea = Window:AddTab({ Title = "Sea Event", Icon = "waves" }),
+    Boss = Window:AddTab({ Title = "Boss", Icon = "skull" }),
+    Misc = Window:AddTab({ Title = "Misc", Icon = "settings" }),
+}
+local function GetHRP() local c = LocalPlayer.Character return c and c:FindFirstChild("HumanoidRootPart") end
+local function GetHumanoid() local c = LocalPlayer.Character return c and c:FindFirstChild("Humanoid") end
+local function GetNearestMob(folderNames)
+    local hrp = GetHRP() if not hrp then return nil end
+    local nearest, dist = nil, math.huge
+    for _, name in pairs(folderNames) do
+        local folder = workspace:FindFirstChild(name)
         if folder then
             for _, mob in pairs(folder:GetChildren()) do
-                if mob:FindFirstChild("Humanoid") and mob.Humanoid.Health > 0 and mob:FindFirstChild("HumanoidRootPart") then
-                    local d = (mob.HumanoidRootPart.Position - myPos).Magnitude
-                    if d < shortest then shortest = d nearest = mob end
+                local mh = mob:FindFirstChild("Humanoid") local mhrp = mob:FindFirstChild("HumanoidRootPart")
+                if mh and mh.Health > 0 and mhrp then
+                    local d = (mhrp.Position - hrp.Position).Magnitude
+                    if d < dist then dist = d nearest = mob end
                 end
             end
         end
     end
     return nearest
 end
-FarmTab:CreateToggle({Name = "Auto Farm Level [SEMI-AUTO]", CurrentValue = false, Flag = "AutoFarm", Callback = function(v)
-    AutoFarm = v
-    if v then task.spawn(function() while AutoFarm do local mob = GetNearestMob() if mob and mob:FindFirstChild("HumanoidRootPart") then local c = LocalPlayer.Character if c and c:FindFirstChild("HumanoidRootPart") then local t = TweenService:Create(c.HumanoidRootPart, TweenInfo.new(1, Enum.EasingStyle.Linear), {CFrame = CFrame.new(mob.HumanoidRootPart.Position + Vector3.new(0,5,3))}) t:Play() t.Completed:Wait() end end task.wait(0.5) end end) end
-end})
-FarmTab:CreateToggle({Name = "Auto Stats [BETA]", CurrentValue = false, Flag = "AutoStats", Callback = function(v) Rayfield:Notify({Title="COVAB HUB", Content=v and "Auto Stats ON - BETA" or "Auto Stats OFF", Duration=2}) end})
-FarmTab:CreateSlider({Name = "Farm Distance", Range = {3, 15}, Increment = 1, Suffix = " Stud", CurrentValue = 5, Flag = "FarmDist", Callback = function(v) print(v) end})
+local function TweenTo(pos, speed)
+    local hrp = GetHRP() if not hrp then return end
+    local dist = (pos - hrp.Position).Magnitude
+    local time = math.max(dist / (speed or 120), 0.3)
+    local tw = TweenService:Create(hrp, TweenInfo.new(time, Enum.EasingStyle.Linear), {CFrame = CFrame.new(pos)})
+    tw:Play() return tw
+end
+local function AutoLoop(flag, folders)
+    return function(v) flag.On = v
+        if v then task.spawn(function()
+            while flag.On do
+                local mob = GetNearestMob(folders)
+                if mob and mob:FindFirstChild("HumanoidRootPart") then
+                    local tw = TweenTo(mob.HumanoidRootPart.Position + Vector3.new(0,6,4), 150)
+                    if tw then tw.Completed:Wait() end
+                end task.wait(0.3)
+            end
+        end) end
+    end
+end
 
--- ============ RACE V3 ============
-local RaceTab = Window:CreateTab("Race V3", 4483362458)
-RaceTab:CreateParagraph({Title = "RACE V3", Content = "Panduan + Auto Jalan ke lokasi quest. Wajib tes di akun tuyul."})
-RaceTab:CreateToggle({Name = "Auto Race V1-V3 [BETA]", CurrentValue = false, Flag = "AutoRace", Callback = function(v) Rayfield:Notify({Title="COVAB HUB", Content=v and "Auto Race ON" or "Auto Race OFF", Duration=2}) end})
-RaceTab:CreateButton({Name = "Teleport ke Lokasi Race", Callback = function() if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart") then LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(0,10,0) end end})
+-- FARMING
+local farmF, swordF = {}, {}
+Tabs.Farm:AddToggle("AutoFarm", {Title = "Auto Farm Level", Default = false, Callback = AutoLoop(farmF, {"Enemies","Mobs","NPCs"})})
+Tabs.Farm:AddToggle("AutoSword", {Title = "Auto Sword Farm [BETA]", Default = false, Callback = AutoLoop(swordF, {"Enemies","Mobs"})})
+Tabs.Farm:AddToggle("AutoDungeon", {Title = "Auto Dungeon [BETA]", Default = false, Callback = function(v) if v then Fluent:Notify({Title="COVAB HUB", Content="Auto Dungeon [BETA] - Under Development", Duration=3}) end end})
+-- HALLOWEEN
+local candyF, skullF, jackF = {}, {}, {}
+Tabs.Event:AddToggle("AutoCandy", {Title = "Auto Candy", Default = false, Callback = AutoLoop(candyF, {"Enemies","Mobs","Candy","Halloween"})})
+Tabs.Event:AddToggle("AutoSkull", {Title = "Auto Skull King [BETA]", Default = false, Callback = AutoLoop(skullF, {"Enemies","Mobs","Bosses"})})
+Tabs.Event:AddToggle("AutoJack", {Title = "Auto Jack O' Lantern [BETA]", Default = false, Callback = AutoLoop(jackF, {"Enemies","Mobs","Bosses"})})
+-- SEA SPLIT
+local serpF, deepF = {}, {}
+Tabs.Sea:AddToggle("AutoSerpent", {Title = "Auto Sea - Serpent", Default = false, Callback = AutoLoop(serpF, {"Enemies","Sea","Serpent"})})
+Tabs.Sea:AddToggle("AutoDeepKing", {Title = "Auto Sea - Deep King [BETA]", Default = false, Callback = AutoLoop(deepF, {"Enemies","Sea","Bosses"})})
+-- BOSS
+local bossF = {}
+Tabs.Boss:AddToggle("AutoBoss", {Title = "Auto Boss", Default = false, Callback = AutoLoop(bossF, {"Enemies","Bosses","Mobs"})})
+Tabs.Boss:AddToggle("AutoRaceReroll", {Title = "Auto Race Reroll [BETA]", Default = false, Callback = function(v) if v then Fluent:Notify({Title="COVAB HUB", Content="Race Reroll [BETA] - Under Development", Duration=3}) end end})
+Tabs.Boss:AddButton({Title = "Reset Stat [BETA]", Description = "Under Development", Callback = function() Fluent:Notify({Title="COVAB HUB", Content="Reset Stat [BETA] - Under Development", Duration=3}) end})
+-- MISC
+local SpeedOn = false
+Tabs.Misc:AddToggle("SpeedWalk", {Title = "Speed Walk", Default = false, Callback = function(v) SpeedOn = v task.spawn(function() while SpeedOn do local h = GetHumanoid() if h then h.WalkSpeed = 40 end task.wait(0.5) end local h = GetHumanoid() if h then h.WalkSpeed = 16 end end) end})
+Tabs.Misc:AddToggle("WaterWalk", {Title = "Water Walk", Default = false, Callback = function(v) task.spawn(function() while v do local hrp = GetHRP() if hrp and hrp.Position.Y < 5 then hrp.Velocity = Vector3.new(hrp.Velocity.X, 0, hrp.Velocity.Z) end task.wait(0.1) end end) end})
+local JumpConn = nil
+Tabs.Misc:AddToggle("InfJump", {Title = "Infinite Jump", Default = false, Callback = function(v) if v and not JumpConn then JumpConn = UIS.JumpRequest:Connect(function() local h = GetHumanoid() if h then h:ChangeState(Enum.HumanoidStateType.Jumping) end end) elseif not v and JumpConn then JumpConn:Disconnect() JumpConn = nil end end})
+Tabs.Misc:AddToggle("AntiAFK", {Title = "Anti-AFK", Default = false, Callback = function(v) if v then local vu = game:GetService("VirtualUser") LocalPlayer.Idled:Connect(function() vu:Button2Down(Vector2.new(0,0), workspace.CurrentCamera.CFrame) task.wait(1) vu:Button2Up(Vector2.new(0,0), workspace.CurrentCamera.CFrame) end) end end})
+Tabs.Misc:AddButton({Title = "FPS Booster", Description = "Disable heavy effects", Callback = function() for _, obj in pairs(workspace:GetDescendants()) do if obj:IsA("ParticleEmitter") or obj:IsA("Trail") then obj.Enabled = false end end Fluent:Notify({Title="COVAB HUB", Content="FPS Booster Enabled", Duration=3}) end})
+Tabs.Misc:AddButton({Title = "Teleport Spawn", Description = "Back to spawn", Callback = function() local hrp = GetHRP() if hrp then hrp.CFrame = CFrame.new(0,20,0) end end})
 
--- ============ BOSS & SEA ============
-local SeaTab = Window:CreateTab("Boss & Sea", 4483362458)
-SeaTab:CreateToggle({Name = "Auto Boss Farm [BETA]", CurrentValue = false, Flag = "AutoBoss", Callback = function(v) Rayfield:Notify({Title="COVAB HUB", Content=v and "Auto Boss ON" or "Auto Boss OFF", Duration=2}) end})
-SeaTab:CreateToggle({Name = "Auto Sea Event [BETA]", CurrentValue = false, Flag = "AutoSea", Callback = function(v) Rayfield:Notify({Title="COVAB HUB", Content=v and "Auto Sea ON" or "Auto Sea OFF", Duration=2}) end})
-SeaTab:CreateToggle({Name = "Fruit Sniper Notif", CurrentValue = false, Flag = "FruitSniper", Callback = function(v) Rayfield:Notify({Title="COVAB HUB", Content=v and "Fruit Sniper ON" or "Fruit Sniper OFF", Duration=2}) end})
-
--- ============ MISC - BENERAN JALAN DI HP & PC ============
-local MiscTab = Window:CreateTab("Misc", 4483362458)
-MiscTab:CreateToggle({Name = "Anti-AFK", CurrentValue = false, Flag = "AntiAFK", Callback = function(v)
-    if v then local vu = game:GetService("VirtualUser") LocalPlayer.Idled:Connect(function() vu:Button2Down(Vector2.new(0,0), workspace.CurrentCamera.CFrame) task.wait(1) vu:Button2Up(Vector2.new(0,0), workspace.CurrentCamera.CFrame) end) end
-end})
-MiscTab:CreateToggle({Name = "Speed Walk (HP Friendly)", CurrentValue = false, Flag = "SpeedWalk", Callback = function(v)
-    local h = LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("Humanoid") if h then h.WalkSpeed = v and 35 or 16 end
-end})
-MiscTab:CreateToggle({Name = "Infinite Jump", CurrentValue = false, Flag = "InfJump", Callback = function(v)
-    if v then UIS.JumpRequest:Connect(function() if LocalPlayer.Character then LocalPlayer.Character.Humanoid:ChangeState(Enum.HumanoidStateType.Jumping) end end) end
-end})
-
--- ============ SETTINGS - UI HP & PC ============
-local SetTab = Window:CreateTab("Settings", 4483362458)
-SetTab:CreateParagraph({Title = "UI SETTINGS", Content = "UI ini otomatis muat di HP & PC. Drag pojok kanan atas untuk pindah."})
-SetTab:CreateButton({Name = "FPS Booster - HP & PC", Callback = function()
-    for _, obj in pairs(workspace:GetDescendants()) do if obj:IsA("ParticleEmitter") or obj:IsA("Trail") or obj:IsA("Smoke") or obj:IsA("Fire") then obj.Enabled = false end end
-    settings().Rendering.QualityLevel = Enum.QualityLevel.Level01
-    Rayfield:Notify({Title="COVAB HUB", Content="FPS Booster Aktif", Duration=3})
-end})
-SetTab:CreateButton({Name = "Teleport ke Spawn", Callback = function() if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart") then LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(0,10,0) end end})
-SetTab:CreateKeybind({Name = "Tombol Buka/Tutup UI", CurrentKeybind = "K", HoldToInteract = false, Flag = "ToggleUI", Callback = function(k) print(k) end})
-SetTab:CreateButton({Name = "Unload / Tutup Covab Hub", Callback = function() Rayfield:Destroy() end})
-
-Rayfield:Notify({Title = "COVAB HUB Berhasil Load!", Content = "HP & PC Support - Selamat datang di Covab Hub", Duration = 5})
+Window:SelectTab(1)
+Fluent:Notify({Title="COVAB HUB", Content="Welcome - Key Accepted", Duration=4})
+end
